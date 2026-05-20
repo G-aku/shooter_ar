@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c711sb2t5lqfi"]
+
+[ext_resource type="Script" uid="uid://d0cql25k0u4da" path="res://scenes/gun/bullet/bullet.gd" id="1_ajmti"]
+[ext_resource type="PackedScene" uid="uid://bm3epy48s0oea" path="res://assets/bullet-foam-tip.fbx" id="1_mf0tv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_mf0tv"]
+radius = 0.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ajmti"]
+radius = 0.03
+
+[node name="Bullet" type="CharacterBody3D" unique_id=722321251]
+collision_layer = 8
+collision_mask = 16
+script = ExtResource("1_ajmti")
+
+[node name="bullet-foam-tip-thick" parent="." unique_id=668358453 instance=ExtResource("1_mf0tv")]
+transform = Transform3D(2, 0, 0, 0, -8.742278e-08, 2, 0, -2, -8.742278e-08, 0, 0, 0.08527883)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=32473025]
+shape = SubResource("SphereShape3D_mf0tv")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1919333770]
+collision_layer = 32
+collision_mask = 17
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=967278371]
+shape = SubResource("SphereShape3D_ajmti")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

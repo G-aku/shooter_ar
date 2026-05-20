@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://eab68gor5i3"]
+
+[ext_resource type="PackedScene" uid="uid://40i4tawunnqe" path="res://scenes/player/player.tscn" id="1_h3e3j"]
+[ext_resource type="Script" uid="uid://cqgh6refduqb5" path="res://scenes/level/level.gd" id="1_i166f"]
+[ext_resource type="PackedScene" uid="uid://hra6ndjvglli" path="res://scenes/gun/gun.tscn" id="2_nbgty"]
+[ext_resource type="PackedScene" uid="uid://b7nps1xpa35bp" path="res://scenes/target/target.tscn" id="4_qkmgm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2c62f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_gyfs4"]
+sky_material = SubResource("ProceduralSkyMaterial_2c62f")
+
+[sub_resource type="Environment" id="Environment_d5x1h"]
+background_mode = 2
+sky = SubResource("Sky_gyfs4")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3e3j"]
+albedo_color = Color(0.15, 0.080000006, 0.045, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbgty"]
+albedo_color = Color(0.45, 0.24000001, 0.135, 1)
+
+[node name="Level" type="Node3D" unique_id=866519201]
+script = ExtResource("1_i166f")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1915451443]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="DirectionalLight3D" unique_id=309595800]
+environment = SubResource("Environment_d5x1h")
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1422718252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+visible = false
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="Table" type="CSGBox3D" parent="." unique_id=1112649481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+use_collision = true
+size = Vector3(2, 0.1, 1)
+material = SubResource("StandardMaterial3D_h3e3j")
+
+[node name="Leg" type="CSGBox3D" parent="Table" unique_id=834976693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.25, 0.25)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_nbgty")
+
+[node name="Leg2" type="CSGBox3D" parent="Table" unique_id=634758184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, -0.25, 0.25)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_nbgty")
+
+[node name="Leg3" type="CSGBox3D" parent="Table" unique_id=2099039045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, -0.25, -0.25)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_nbgty")
+
+[node name="Leg4" type="CSGBox3D" parent="Table" unique_id=1297550995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, -0.25, -0.25)
+size = Vector3(0.1, 0.5, 0.1)
+material = SubResource("StandardMaterial3D_nbgty")
+
+[node name="Player" parent="." unique_id=1791129148 instance=ExtResource("1_h3e3j")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 1.2, 0.2)
+current = true
+
+[node name="Gun" parent="." unique_id=317884306 instance=ExtResource("2_nbgty")]
+transform = Transform3D(0.43301266, 0.75, 0.5, -0.86602545, 0.49999997, 0, -0.24999999, -0.43301272, 0.8660254, 0, 0.84244126, 0.86659396)
+
+[node name="Target" parent="." unique_id=571714971 instance=ExtResource("4_qkmgm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 7)
+
+[node name="Target2" parent="." unique_id=1927004137 instance=ExtResource("4_qkmgm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.353735, 2.7925034, 7)
+
+[node name="Target3" parent="." unique_id=1115622083 instance=ExtResource("4_qkmgm")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.2891836, 3.578247, 7)

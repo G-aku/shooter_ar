@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://40i4tawunnqe"]
+
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="1_gmlin"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="2_lvxji"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="3_p47bc"]
+
+[node name="Player" type="XROrigin3D" unique_id=1791129148]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="." unique_id=1920363906]
+
+[node name="Left" type="XRController3D" parent="." unique_id=1143408251]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="Left" unique_id=1544424261 instance=ExtResource("1_gmlin")]
+
+[node name="FunctionPickup" parent="Left" unique_id=646693910 instance=ExtResource("2_lvxji")]
+ranged_angle = 15.0
+
+[node name="Right" type="XRController3D" parent="." unique_id=1733057934]
+tracker = &"right_hand"
+
+[node name="RightHand" parent="Right" unique_id=1937176212 instance=ExtResource("3_p47bc")]
+
+[node name="FunctionPickup" parent="Right" unique_id=1103020315 instance=ExtResource("2_lvxji")]
+ranged_angle = 15.0
